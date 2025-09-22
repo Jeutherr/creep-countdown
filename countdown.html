@@ -1,0 +1,31 @@
+<link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: url('your-steampunk-bg.jpg') no-repeat center center;
+    background-size: cover;
+    font-family: 'Creepster', cursive;
+    color: crimson;
+    font-size: 10em;
+    text-align: center;
+    animation: flicker 1s infinite;
+  }
+
+  @keyframes flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { opacity: 1; }
+  }
+</style>
+<div id="countdown">10</div>
+<script>
+  let count = 10;
+  const el = document.getElementById('countdown');
+  const timer = setInterval(() => {
+    count--;
+    el.textContent = count;
+    if (count === 0) {
+      clearInterval(timer);
+      el.textContent = "THE END";
+    }
+  }, 1000);
+</script>
